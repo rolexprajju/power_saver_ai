@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerSaver AI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+    <div class="logo">⚡ PowerSaver AI</div>
+    <select id="language" onchange="changeLanguage()">
+        <option value="en">English</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="hi">हिंदी</option>
+        <option value="te">తెలుగు</option>
+        <option value="ta">தமிழ்</option>
+    </select>
+</header>
+
+<section class="hero">
+    <h1 id="heading">Save Electricity, Save Earth 🌍</h1>
+    <p id="subtitle">Your intelligent electricity management assistant</p>
+</section>
+
+<main>
+    <section class="dashboard">
+        <div class="card">
+            <h3>⚡ Electricity Used</h3>
+            <h2 id="units">0 kWh</h2>
+            <p>This month</p>
+        </div>
+
+        <div class="card">
+            <h3>💰 Estimated Bill</h3>
+            <h2 id="bill">₹0</h2>
+            <p>Estimated amount</p>
+        </div>
+
+        <div class="card">
+            <h3>🌱 Energy Score</h3>
+            <h2 id="score">--</h2>
+            <p>Usage efficiency indicator</p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>📊 Electricity Usage Calculator</h2>
+
+        <label>Monthly electricity consumption (kWh)</label>
+        <input type="number" id="consumption"
+               placeholder="Example: 250" min="0">
+
+        <label>Electricity price per unit (₹)</label>
+        <input type="number" id="rate"
+               value="7" min="0">
+
+        <button onclick="analyzeUsage()">Analyze My Usage</button>
+
+        <p id="result"></p>
+    </section>
+
+    <section class="panel">
+        <h2>🔌 Appliance Monitor</h2>
+
+        <label>Appliance name</label>
+        <input id="appliance" placeholder="Example: Air Conditioner">
+
+        <label>Power rating (Watts)</label>
+        <input type="number" id="watts" placeholder="Example: 1500">
+
+        <label>Hours used per day</label>
+        <input type="number" id="hours" placeholder="Example: 5">
+
+        <button onclick="addAppliance()">Add Appliance</button>
+
+        <div id="applianceList"></div>
+    </section>
+
+    <section class="panel">
+        <h2>🤖 AI Energy Recommendations</h2>
+        <button onclick="getAIAdvice()">Generate AI Suggestions</button>
+        <div id="suggestions">
+            Your energy-saving suggestions will appear here.
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>📈 Monthly Electricity Usage</h2>
+        <canvas id="usageChart"></canvas>
+    </section>
+
+    <section class="panel">
+        <h2>🌍 Environmental Impact</h2>
+        <p id="carbon">Enter your electricity usage to estimate your carbon footprint.</p>
+    </section>
+</main>
+
+<footer>
+    <p>⚡ PowerSaver AI | Smart Energy, Better Future</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
